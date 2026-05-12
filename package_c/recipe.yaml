@@ -1,0 +1,19 @@
+context:
+  version: 0.1.0
+  name: package_c
+  build: 0
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+build:
+  number: ${{ build }}
+  noarch: generic
+  script: |
+    mkdir -p $PREFIX/bin
+    echo -e "#!/bin/sh\n echo 'Hi from package_c'" >> $PREFIX/bin/package-c
+
+requirements:
+  host:
+    - package_b ==0.1.0
