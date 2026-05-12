@@ -14,3 +14,6 @@ build:
     mkdir -p $PREFIX/bin
     echo -e "#!/bin/sh\n echo 'Hi from package_b'" >> $PREFIX/bin/package-b
 
+requirements:
+  host:
+    - package_c ==0.1.0
